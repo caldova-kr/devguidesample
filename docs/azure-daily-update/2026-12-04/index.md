@@ -23,7 +23,7 @@ generated_at: 2026-12-05T09:00:16.235+09:00
 ### Azure Monitor pipeline — 관리형 OpenTelemetry 수집 Public Preview { #monitor-pipeline-otel }
 
 OpenTelemetry는 애플리케이션의 로그·메트릭·트레이스를 공통 방식으로 기록하고
-전송하는 계측 체계입니다. 여러 애플리케이션의 데이터를 모으는 환경에서는
+전송하는 계측 체계입니다. 여러 애플리케이션의 데이터를 로컬에서 모아 가공하려면
 계측 SDK뿐 아니라 중간 수집 계층도 필요하며, 기존에는 OpenTelemetry Collector
 등의 수신·가공·전송 설정을 직접 운영해야 했습니다.
 
@@ -82,7 +82,7 @@ Pipeline 자체에 대한 추가 요금이 없다는 것이 전체 수집 비용
 
 **가용성**
 
-- **호스팅:** Arc-enabled Kubernetes의 DCR 기반 배포, Azure Linux VM,
+- **호스팅:** Arc-enabled Kubernetes의 DCR 기반 배포, Azure의 Linux VM,
   Arc-enabled Linux server 배포가 Preview입니다. Kubernetes 공식 지원 목록은
   TKGm 1.28.11, K3s 1.33.3+k3s1, AKS Arc 1.32.7,
   OpenShift(Strato 1.6.1부터)이며, 일반 Azure AKS를 같은 지원 대상으로
