@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400" role="img" aria-labelledby="post-quantum-tls-title post-quantum-tls-desc">
+  <title id="post-quantum-tls-title">Post-quantum TLS 보호 구간</title>
+  <desc id="post-quantum-tls-desc">Client와 App Service front end가 TLS 1.3 hybrid key exchange를 협상하며, end-to-end TLS를 켰을 때의 worker 연결은 별도로 협상하고 이번 hybrid 지원 범위에서 제외됩니다.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#566578"/></marker>
+    <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#1759c0"/></marker>
+    <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#1759c0"/></marker>
+  </defs>
+  <rect width="960" height="400" fill="#f8fafc"/>
+  <g font-family="'Apple SD Gothic Neo','Malgun Gothic',sans-serif" fill="#182230">
+    <text x="40" y="48" font-size="28" font-weight="600">Hybrid key exchange는 client → front end 구간에 적용</text>
+    <text x="40" y="84" font-size="18" fill="#566578">TLS key exchange와 인증서 기반 인증은 별개의 동작</text>
+    <path d="M240 180H376" stroke="#1759c0" stroke-width="2" marker-end="url(#arrow-accent)"/>
+    <path d="M616 180H720" stroke="#566578" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+    <rect x="260" y="120" width="100" height="40" fill="#f8fafc"/>
+    <text x="310" y="145" font-size="18" text-anchor="middle" fill="#1759c0">TLS 1.3</text>
+    <rect x="632" y="120" width="72" height="40" fill="#f8fafc"/>
+    <text x="668" y="145" font-size="18" text-anchor="middle" fill="#566578">별도 TLS</text>
+    <rect x="40" y="148" width="200" height="96" rx="8" fill="#ffffff" stroke="#dbe2eb"/>
+    <text x="140" y="187" font-size="22" text-anchor="middle" font-weight="600">Client</text>
+    <text x="140" y="218" font-size="17" text-anchor="middle" fill="#566578">TLS 1.3 + hybrid 지원</text>
+    <rect x="376" y="148" width="240" height="96" rx="8" fill="#eaf1ff" stroke="#1759c0"/>
+    <text x="496" y="186" font-size="22" text-anchor="middle" font-weight="600">App Service front end</text>
+    <text x="496" y="218" font-size="17" text-anchor="middle" fill="#1759c0">플랫폼이 자동 협상</text>
+    <rect x="720" y="148" width="200" height="96" rx="8" fill="#ffffff" stroke="#dbe2eb"/>
+    <text x="820" y="187" font-size="22" text-anchor="middle" font-weight="600">App worker</text>
+    <text x="820" y="218" font-size="17" text-anchor="middle" fill="#566578">E2E TLS 활성화 시</text>
+    <text x="40" y="292" font-size="20" fill="#1759c0">X25519 + ML-KEM-768 → X25519MLKEM768</text>
+    <text x="40" y="324" font-size="18" fill="#566578">Hybrid 미지원 client는 classical key exchange 유지</text>
+    <line x1="40" y1="348" x2="920" y2="348" stroke="#dbe2eb"/>
+    <text x="40" y="378" font-size="17" fill="#566578">실선: 이번 hybrid 지원 구간</text>
+    <text x="440" y="378" font-size="17" fill="#566578">점선: 독립 협상 · 이번 hybrid 지원 제외</text>
+  </g>
+</svg>
