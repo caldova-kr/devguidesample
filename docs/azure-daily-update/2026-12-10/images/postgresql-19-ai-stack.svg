@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="pg19-ai-title pg19-ai-desc">
+  <title id="pg19-ai-title">PostgreSQL 19 AI 확장 구조</title>
+  <desc id="pg19-ai-desc">PostgreSQL 내부의 azure_ai가 외부 Azure OpenAI 모델을 호출하고 반환된 임베딩을 vector 열에 저장한다. pg_diskann은 벡터 검색 index를, Apache AGE는 별도의 그래프 질의를 제공한다.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#475569"/></marker>
+    <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#2563eb"/></marker>
+    <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#2563eb"/></marker>
+    <style>
+      text { font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; fill: #172554; font-size: 12px; }
+      .name { font-size: 14px; font-weight: 600; }
+      .muted { fill: #475569; }
+      .flow { fill: none; stroke: #2563eb; stroke-width: 1.6; marker-end: url(#arrow-link); }
+    </style>
+  </defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="24" y="24" width="320" height="384" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="40" y="52" class="name">Azure Database for PostgreSQL</text>
+  <text x="40" y="76" class="muted">Flexible Server · PostgreSQL 19 (Preview)</text>
+  <path d="M296 140 H400" class="flow"/>
+  <path d="M400 172 H296" class="flow" stroke-dasharray="4,3"/>
+  <path d="M176 192 V240" class="flow"/>
+  <rect x="312" y="112" width="72" height="20" fill="#ffffff"/>
+  <text x="348" y="126" text-anchor="middle">모델 호출</text>
+  <rect x="312" y="180" width="72" height="20" fill="#ffffff"/>
+  <text x="348" y="194" text-anchor="middle">임베딩 반환</text>
+  <rect x="188" y="208" width="60" height="20" fill="#f8fafc"/>
+  <text x="196" y="222">벡터 저장</text>
+  <rect x="56" y="112" width="240" height="80" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="76" y="140" class="name">azure_ai</text>
+  <text x="76" y="164">SQL 함수로 AI 서비스 호출</text>
+  <rect x="400" y="112" width="216" height="80" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="420" y="140" class="name">Azure OpenAI</text>
+  <text x="420" y="164">DB 밖의 임베딩 모델 배포</text>
+  <rect x="56" y="240" width="240" height="64" rx="6" fill="#ffffff" stroke="#64748b"/>
+  <text x="76" y="264" class="name">vector + pg_diskann</text>
+  <text x="76" y="288">임베딩 열 저장 · 근사 최근접 검색</text>
+  <rect x="56" y="328" width="240" height="56" rx="6" fill="#ffffff" stroke="#64748b"/>
+  <text x="76" y="350" class="name">Apache AGE</text>
+  <text x="76" y="372">Node·edge 저장 · openCypher 질의</text>
+  <text x="400" y="252" class="name">확장별 역할 분담</text>
+  <text x="400" y="280">모델은 외부에서 실행</text>
+  <text x="400" y="304">벡터·그래프는 DB에서 처리</text>
+  <text x="400" y="344" class="muted">검색·그래프 질의 조합은</text>
+  <text x="400" y="364" class="muted">애플리케이션에서 구성</text>
+  <line x1="24" y1="432" x2="616" y2="432" stroke="#cbd5e1"/>
+  <text x="24" y="456" class="muted">실선: 모델 호출·벡터 저장 · 점선: 모델 응답 · 공식 문서 기반 재구성</text>
+</svg>
