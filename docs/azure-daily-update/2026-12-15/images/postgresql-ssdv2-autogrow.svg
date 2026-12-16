@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="pg-autogrow-title pg-autogrow-desc">
+  <title id="pg-autogrow-title">Premium SSD v2 storage autogrow의 증가 정책</title>
+  <desc id="pg-autogrow-desc">여유 공간 감소로 autogrow 조건이 충족되면 storage를 온라인으로 확장한다. 증가 정책은 현재 할당 용량 대비 추가 비율과 자동 확장의 최대 용량을 지정한다.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#475569"/></marker>
+    <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#2563eb"/></marker>
+    <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#2563eb"/></marker>
+    <style>
+      text { font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; fill: #172554; font-size: 14px; }
+      .name { font-size: 16px; font-weight: 600; }
+      .muted { fill: #475569; }
+      .flow { fill: none; stroke: #475569; stroke-width: 1.6; marker-end: url(#arrow); }
+      .policy { fill: none; stroke: #2563eb; stroke-width: 1.6; marker-end: url(#arrow-accent); }
+    </style>
+  </defs>
+  <rect width="640" height="400" fill="#ffffff"/>
+  <text x="24" y="36" class="name">PostgreSQL · Premium SSD v2 storage autogrow</text>
+  <path d="M320 152 V208" class="policy"/>
+  <path d="M184 244 H224" class="flow"/>
+  <path d="M424 244 H464" class="flow"/>
+  <rect x="160" y="64" width="320" height="88" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="320" y="92" text-anchor="middle" class="name">증가 정책 — 설정 예</text>
+  <text x="320" y="120" text-anchor="middle">증가율 20% · 최대 총용량 4 TiB</text>
+  <rect x="24" y="208" width="160" height="72" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="104" y="239" text-anchor="middle" class="name">여유 공간 감소</text>
+  <text x="104" y="263" text-anchor="middle" class="muted">데이터 증가</text>
+  <rect x="224" y="208" width="200" height="72" rx="6" fill="#ffffff" stroke="#64748b"/>
+  <text x="324" y="239" text-anchor="middle" class="name">Autogrow 조건 충족</text>
+  <text x="324" y="263" text-anchor="middle" class="muted">설정한 증가 정책 적용</text>
+  <rect x="464" y="208" width="152" height="72" rx="6" fill="#ffffff" stroke="#64748b"/>
+  <text x="540" y="239" text-anchor="middle" class="name">온라인 확장</text>
+  <text x="540" y="263" text-anchor="middle" class="muted">할당 용량 증가</text>
+  <text x="24" y="316">증가율은 사용률 임계값이 아니라 현재 할당 용량 대비 추가 비율</text>
+  <text x="24" y="344">최대 용량은 자동 확장 상한 · 자동 축소는 미지원</text>
+  <line x1="24" y1="364" x2="616" y2="364" stroke="#cbd5e1"/>
+  <text x="24" y="388" class="muted">파란 선: 증가 정책 · 회색 선: 확장 흐름 · 공식 문서 기반 재구성</text>
+</svg>
