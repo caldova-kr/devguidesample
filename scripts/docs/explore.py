@@ -135,7 +135,12 @@ def filter_redirect_targets(taxonomy: Mapping[str, Any]) -> dict[PurePosixPath, 
 
 def build_filter_redirect_pages(taxonomy: Mapping[str, Any]) -> dict[PurePosixPath, str]:
     front_matter = yaml.safe_dump(
-        {"title": "글 찾기로 이동", "search": {"exclude": True}, "hide": ["navigation", "toc"]},
+        {
+            "title": "글 찾기로 이동",
+            "is_redirect": True,
+            "search": {"exclude": True},
+            "hide": ["navigation", "toc"],
+        },
         allow_unicode=True, sort_keys=False,
     )
     return {

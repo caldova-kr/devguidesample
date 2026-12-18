@@ -747,6 +747,7 @@ def test_redirect_pages_point_to_canonical_topic_entries_and_stay_out_of_indexes
 
     assert yaml.safe_load(redirect_page.split("---", 2)[1]) == {
         "title": "문서 이동",
+        "is_redirect": True,
         "search": {"exclude": True},
         "hide": ["navigation", "toc"],
     }

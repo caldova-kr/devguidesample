@@ -1165,6 +1165,42 @@ def test_published_asset_io_failures_report_source_and_target(
     assert f"injected {operation} failure" in str(error.value)
 
 
+def test_social_metadata_is_page_specific_and_skips_redirects(tmp_path: Path) -> None:
+    class SocialMetadata(HTMLParser):
+        def __init__(self, path: Path) -> None:
+            super().__init__()
+            self.tags: dict[str, str] = {}
+            self.feed(path.read_text(encoding="utf-8").partition("</head>")[0])
+
+        def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+            if tag != "meta":
+                return
+            attributes = dict(attrs)
+            key = attributes.get("property") or attributes.get("name") or ""
+            if key.startswith(("og:", "twitter:")):
+                assert key not in self.tags
+                self.tags[key] = attributes.get("content") or ""
+
+    root = make_topic_repository(tmp_path)
+    config = load_config(str(root / "mkdocs.yml"), strict=True)
+    build(config)
+    site = root / "site"
+    home = SocialMetadata(site / "index.html").tags
+    topic = SocialMetadata(site / "services/aks/network-diagnosis/index.html").tags
+    assert home["og:title"] == "Home"
+    assert home["og:description"] == config.site_description
+    assert home["og:url"] == config.site_url
+    assert topic["og:title"] == "Topic title"
+    assert topic["og:description"] == "Topic title 설명"
+    assert topic["og:url"] == urljoin(config.site_url, "services/aks/network-diagnosis/")
+    for tags in (home, topic):
+        assert tags["og:image"] == urljoin(config.site_url, "assets/social-preview.png")
+        assert tags["twitter:image"] == tags["og:image"]
+        assert tags["twitter:card"] == "summary_large_image"
+    for redirect in ("guides/aks/old-topic", "tags", "articles"):
+        assert not SocialMetadata(site / redirect / "index.html").tags
+
+
 def test_topic_packages_drive_sidebar_navigation_redirects_and_bounded_topic_links(
     tmp_path: Path,
 ) -> None:
