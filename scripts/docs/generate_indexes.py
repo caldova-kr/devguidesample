@@ -735,6 +735,7 @@ def build_redirect_pages(catalog: TopicCatalog) -> dict[PurePosixPath, str]:
     front_matter = yaml.safe_dump(
         {
             "title": "문서 이동",
+            "is_redirect": True,
             "search": {"exclude": True},
             "hide": ["navigation", "toc"],
         },

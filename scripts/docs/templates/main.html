@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  {% if page and page.canonical_url and not page.meta.is_redirect %}
+    {% set image = config.site_url.rstrip('/') ~ '/assets/social-preview.png' %}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ config.site_name | e }}">
+    <meta property="og:title" content="{{ (page.title or config.site_name) | striptags | e }}">
+    <meta property="og:description" content="{{ (page.meta.description or config.site_description) | e }}">
+    <meta property="og:url" content="{{ page.canonical_url | e }}">
+    <meta property="og:image" content="{{ image | e }}">
+    <meta property="og:image:alt" content="{{ config.site_name | e }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ image | e }}">
+  {% endif %}
+{% endblock %}
