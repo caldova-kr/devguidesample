@@ -405,7 +405,7 @@ def on_page_markdown(markdown: str, page: Any, config: Mapping[str, Any], files:
 
 
 def on_env(env: Any, config: Mapping[str, Any], files: Any) -> Any:
-    """Adapt Material navigation and keep its sharing anchor non-executable."""
+    """Add social metadata and adapt Material navigation and search sharing."""
     theme = config.get("theme", {})
     if theme.get("name") != "material":
         return env
@@ -413,11 +413,13 @@ def on_env(env: Any, config: Mapping[str, Any], files: Any) -> Any:
     templates: dict[str, str] = {}
     docs_dir = config.get("docs_dir")
     if isinstance(docs_dir, str):
+        template_dir = Path(__file__).with_name("templates")
+        templates["main.html"] = (template_dir / "main.html").read_text(encoding="utf-8")
         template = "partials/nav-item.html"
         source, _, _ = env.loader.get_source(env, template)
         templates["partials/dg-material-nav-item.html"] = source
         templates[template] = (
-            Path(__file__).with_name("templates") / "daily-update-nav.html"
+            template_dir / "daily-update-nav.html"
         ).read_text(encoding="utf-8")
         env.globals["daily_update_calendar"] = partial(
             build_daily_update_calendar, load_daily_update_reports(docs_dir)
