@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">Dual-stack Application Gateway WAF</title>
+  <desc id="desc">IPv4 and IPv6 requests enter a dual-stack Application Gateway, pass the same WAF policy, and reach an IPv4 backend.</desc>
+  <rect width="1200" height="300" rx="18" fill="#f3f7fb"/>
+  <g font-family="Arial, sans-serif" fill="#122b46" text-anchor="middle">
+    <rect x="30" y="82" width="200" height="120" rx="12" fill="#fff" stroke="#7191aa" stroke-width="2"/>
+    <text x="130" y="130" font-size="24" font-weight="bold">Clients</text>
+    <text x="130" y="165" font-size="21">IPv4 / IPv6</text>
+    <rect x="310" y="42" width="560" height="200" rx="14" fill="#e1effa" stroke="#0078d4" stroke-width="3"/>
+    <text x="590" y="83" font-size="24" font-weight="bold">Application Gateway v2</text>
+    <text x="445" y="130" font-size="20">Dual-stack</text>
+    <text x="445" y="158" font-size="20">frontend</text>
+    <rect x="595" y="103" width="240" height="87" rx="10" fill="#fff" stroke="#0078d4" stroke-width="2"/>
+    <text x="715" y="138" font-size="21" font-weight="bold">WAF policy</text>
+    <text x="715" y="168" font-size="18">Managed / custom rules</text>
+    <rect x="955" y="82" width="215" height="120" rx="12" fill="#fff" stroke="#7191aa" stroke-width="2"/>
+    <text x="1062" y="130" font-size="24" font-weight="bold">Backend</text>
+    <text x="1062" y="165" font-size="21">IPv4</text>
+    <path d="M230 143h66m205 0h80m289 0h70" fill="none" stroke="#0078d4" stroke-width="5"/>
+    <path d="m285 133 15 10-15 10m285-20 15 10-15 10m359-20 15 10-15 10" fill="none" stroke="#0078d4" stroke-width="5"/>
+    <text x="590" y="276" font-size="18">IPv6 backend is not supported</text>
+  </g>
+</svg>
