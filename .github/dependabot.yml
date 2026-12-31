@@ -1,6 +1,8 @@
 # 문서 사이트 도구와 GitHub Actions만 갱신한다.
 # topic의 samples/는 문서에 기록한 검증 시점의 버전을 보존하고, submodule은
 # sample.yml·본문 permalink와 한 PR에서 바꿔야 하므로 대상에서 제외한다.
+# external-sample-repo 템플릿은 별도 저장소가 아니므로 루트 Dependabot 대상이 아니다.
+# 템플릿 워크플로의 액션 버전은 템플릿을 복사할 때 함께 검토한다.
 version: 2
 updates:
   - package-ecosystem: pip
@@ -9,8 +11,6 @@ updates:
       interval: weekly
 
   - package-ecosystem: github-actions
-    directories:
-      - /
-      - /.github/templates/external-sample-repo/.github/workflows
+    directory: /
     schedule:
       interval: weekly
