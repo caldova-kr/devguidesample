@@ -128,3 +128,21 @@ def test_pages_deploy_checks_legacy_urls_for_direct_pushes() -> None:
     for gate in (build, build["steps"][runs.index(command)]):
         assert "if" not in gate
         assert gate.get("continue-on-error", False) is False
+
+
+def test_dependabot_directories_contain_manifests() -> None:
+    config = yaml.safe_load((ROOT / ".github/dependabot.yml").read_text(encoding="utf-8"))
+    assert config["version"] == 2
+    manifests = {"pip": "requirements*.txt", "github-actions": "*.yml"}
+    updates = {update["package-ecosystem"]: update for update in config["updates"]}
+    assert set(updates) == set(manifests)
+    github_actions = updates["github-actions"]
+    assert github_actions["directory"] == "/"
+    assert "directories" not in github_actions
+    for ecosystem, update in updates.items():
+        for directory in update.get("directories") or [update["directory"]]:
+            path = ROOT / directory.lstrip("/")
+            # Dependabot reads .github/workflows when the actions directory is the root.
+            if ecosystem == "github-actions" and directory == "/":
+                path = WORKFLOWS
+            assert list(path.glob(manifests[ecosystem])), (ecosystem, directory)
